@@ -1,7 +1,9 @@
 % =============================================================
-% Wallace Grievance (APR Committee Removal) — UW MoA Article 9, Stage 1
-% Short form. Uses the same format.tex as the May 2026 grievance.
-% Revision: softer tone; claims re-ordered per counsel (Oct 2026).
+% Wallace Grievance (APR Committee Size) — UW MoA Article 9, Stage 1
+% Short form (two pages before appendices). Uses the same format.tex
+% as the earlier grievances; the October 2026 removal grievance that
+% this file replaces is in the git history.
+% First draft, December 2026.
 % =============================================================
 
 \documentclass[11pt,letterpaper]{article}
@@ -9,11 +11,37 @@
 \input{format}
 \usepackage{enumitem} % harmless if format.tex already loads it
 \usepackage{pdfpages} % for the appendices
-\usepackage{booktabs}
 \setlist{nosep,topsep=2pt} % compact lists
 
 % FG = letterhead on top of text (proofing); BG = behind (production)
 \renewcommand{\LetterheadLayer}{FG}
+
+% -------------------------------------------------------------
+% \AppendixPDF[pages]{key}{title}{file}
+% Includes a PDF as the next lettered appendix (A, B, C, ... in the
+% order of the calls), with the title printed on its first page.
+% \appref{key} in the body prints "Appendix X". If the file is not
+% in appendices/ yet, a placeholder page is printed instead, so the
+% draft always compiles.
+% -------------------------------------------------------------
+\newcommand{\AppendixPDF}[4][-]{%
+  \clearpage
+  \refstepcounter{grievanceappendix}%
+  \IfFileExists{#4}{%
+    \includepdf[pages={#1},scale=0.85,offset=0 -0.3in,
+      pagecommand={\thispagestyle{empty}},
+      picturecommand*={\put(72,738){\phantomsection\label{appendix:#2}%
+        \normalsize\bfseries Appendix \thegrievanceappendix\ --- #3}}]{#4}%
+  }{%
+    \thispagestyle{empty}%
+    \phantomsection\label{appendix:#2}%
+    \noindent\textbf{Appendix \thegrievanceappendix\ --- #3}\par\medskip
+    \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      Placeholder: save this item as
+      \texttt{\detokenize{#4}} and recompile.}}%
+    \clearpage
+  }%
+}
 
 \title{Formal Grievance under MoA Article 9\\[2pt]
        \large Stage 1 --- Administrative Review under MoA 9.5}
@@ -28,142 +56,107 @@
 \maketitle
 \thispagestyle{empty}
 
-Dr.\ James R.\ Wallace hereby grieves the decision of the Interim Director of
-the School of Public Health Sciences, Dr.\ Shannon Majowicz, to remove him from
-the SPHS Annual Faculty Performance Review Advisory Committee (the
-``Committee''). The decision is an unreasonable interference with
-Dr.\ Wallace's professional responsibilities, including his ability to perform
-service. This decision is not concistent with Policy~69. This grievance is submitted to the Vice-President, Academic \& Provost under MoA~9.4.3.
+% VERIFY: "ten" follows the School's notice of October 26 ("n=10").
+% If the seat vacated on October 2 was never filled, the committee
+% may now have nine elected members (still more than five).
+Dr.~James R.~Wallace hereby grieves the University's decision to conduct
+the 2025--2026 annual performance evaluations in the School of Public Health
+Sciences (SPHS) with the advice of an APR committee of ten Members.
+MoA~13.5.6(c) permits ``no more than five.''
 
-On October~2, 2026, the Interim Director removed Dr.\ Wallace from the
-Committee, to which the School's faculty elected him for a term to 2027
-(Appendix~C). The decision states that the removal is ``to protect the
-integrity of your external process as well as the integrity of the merit
-review process,'' attributes the decision to the advice of FAUW, and continues
-the removal ``until any external processes are complete.'' The ``external
-process'' is Dr.\ Wallace's grievance of May~6, 2026. The decision itself gives
-no other reason (Appendix~A).
+This grievance is brought under MoA~9.2.2 and submitted to the
+Vice-President, Academic \& Provost under MoA~9.4.3. It challenges the
+committee's composition, not the merits of any rating (MoA~9.2.5,
+13.5.10(c)), and is separate from Dr.~Wallace's October~20, 2026 grievance
+about his removal. It is timely: the University confirmed its decision on
+December~2, 2026, and the breach continues through the January~2027 review.
 
-Later the same day, Dr.\ Wallace asked the Interim Director in writing for the
-authority for and reasons for the removal. On October~13, 2026, the Interim
-Director replied, with a copy to the Dean, who is named in that grievance,
-that she was following University
-Policy~69, that she had consulted the Dean, other Chairs in the Faculty of
-Health, FAUW, and the SPHS Associate Directors, and that she had made her
-decision ``given FAUW's advice and concurrence across my consultations''
-(Appendix~A).
+\section{Background}
 
-Dr.\ Wallace has not been provided with any reasons to support a conflict of
-interest.
-
-\section{Claim 1 --- Conflict of interest not identified (Policy 69; MoA 9.2.3)}
-
-Policy~69 provides that a conflict of interest, or a potential conflict of
-interest, exists when a member of the University ``is or may be in a position
-to use research, knowledge, authority or influence for personal or family gain
-or to benefit others to the detriment of the institution.''
-
-\begin{enumerate}[label=(\alph*)]
-  \item Dr.\ Wallace's grievance of May~6, 2026 concerns past review cycles. It
-        has no forward-looking implications for the reviews the Committee will
-        conduct. It is therefore not clear how his service on the Committee
-        could give rise to a conflict of interest.
-  \item The Interim Director has not provided a rationale. Her decision refers
-        to the integrity of the grievance and of the merit review process, and
-        her reply of October~13, 2026 refers to Policy~69, but neither
-        identifies a conflict of interest.
-  \item Dr.\ Wallace's grievance does not fit the definition in Policy~69. He
-        is not in a position to use his service on the Committee for personal
-        gain, or to benefit others, to the detriment of the University.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em]
+  \item \textbf{May 7, 2026.} The then-Director, Dr.~Ellen MacEachen,
+        wrote that the School ``works to follow [the MoA] carefully at all
+        times. The one exception is that we have had a larger APR
+        committee'' (\appref{may7}).
+  \item \textbf{September 28.} Dr.~Wallace, himself one of the ten, asked
+        the Interim Director, Dr.~Shannon Majowicz, and the Executive
+        Committee to reduce the committee to five for this cycle
+        (\appref{sept28}).
+  \item \textbf{October 26.} The School announced that the Dean and FAUW
+        had asked for ``no more than n=5,'' but that it would keep ten for
+        2025--2026 ``[w]ith support from the Dean and FAUW''
+        (\appref{oct26}).
+  \item \textbf{November 9--13.} By more than two-thirds, the School
+        amended Constitution \S3.1.6 to a committee ``comprised of five
+        faculty members, as per the MoA 13.5.6(c),'' but defeated a run-off
+        to select five of the ten sitting members for 2025--2026
+        (\appref{nov13}; \appref{constitution}).
+  \item \textbf{November 13 -- December 2.} Dr.~Wallace asked the Provost
+        to ensure compliance. On December~2, Associate Vice-President
+        Dr.~Christine McWebb replied that ``the APR Committee will move
+        forward with the larger committee as it would be too disruptive to
+        make the change now'' (\appref{dec2}).
+  \item \textbf{December 16 onward.} The committee met on December~16.
+        Files were due January~4, 2027; the committee reviews them in
+        January, and ratings are finalized around mid-March (\appref{dec16}).
 \end{enumerate}
 
-Without an identified conflict of interest, the removal appears to be
-unfounded, and Dr.\ Wallace is concerned that it is unreasonable treatment
-within the meaning of MoA~9.2.3. It removed him from the whole Committee when
-any specific concern could have been managed by recusal from particular files.
-%And it appears to apply to Dr.\ Wallace a standard that was not applied to
-%others involved in his grievance.
+\section{Claim --- APR committee exceeds the MoA limit (MoA 13.5.6(c))}
 
-\section{Claim 2 --- Procedure under Policy 69}
+MoA~13.5.6(c) provides:
 
-The Interim Director states that she was following Policy~69. As set out in
-Claim~1, Dr.\ Wallace's position is that his grievance is not a conflict of
-interest within the meaning of Policy~69. In any event, it is not clear that
-the procedure the policy requires was followed. Where a conflict exists,
-Policy~69 provides that the supervisor and the member will agree on a course of
-action to monitor or avoid it, that the agreement is documented in writing,
-and that, if they cannot agree, the matter is referred through line management
-for resolution.
+\begin{moaquote}
+For Departments with more than 15 full-time equivalent regular faculty
+positions, the Members of the Department shall elect an advisory committee
+of no more than five Members to assist the Chair in carrying the
+responsibility in 13.5.6~(a).
+\end{moaquote}
 
 \begin{enumerate}[label=(\alph*)]
-  \item The Interim Director did not seek agreement with Dr.\ Wallace on a
-        course of action. On September~30, 2026, he told her in writing that
-        those familiar with the matter saw no conflict and that he wished to
-        remain on the Committee (Appendix~B).
-  \item No agreed course of action was documented, because none was reached.
-  \item Dr.\ Wallace was not part of any referral through line management.
-        Instead, the Interim Director consulted others without Dr.\ Wallace
-        and made the decision herself, so he had no opportunity to present
-        his position at the next level.
+  \item \textbf{The limit is clear and mandatory.} The Members ``shall
+        elect'' a committee of ``no more than five Members.'' Smaller units
+        have the same maximum (MoA~13.5.6(b)), and a School and its Director
+        are a ``Department'' and ``Chair'' (MoA~1.7). A committee of ten
+        exceeds the limit, and ratings formed on its advice cannot stand.
+  \item \textbf{The University accepts that five is the maximum.} The
+        former Director called the larger committee ``the one exception''
+        to the MoA; the Dean and FAUW asked the School to reduce it; the
+        Constitution now requires five faculty members ``as per the MoA
+        13.5.6(c)''; and the University welcomed that change as complying
+        ``with the MOA in future.'' Having accepted the requirement, the
+        University cannot choose when to comply.
+  \item \textbf{The limit cannot be waived informally.} Article~13 can be
+        changed only by an amendment approved by the Association and the
+        Board of Governors; ``[n]o change to Articles 10, 13 or 17 can be
+        deemed minor'' (MoA~12.10.2--12.10.3). Support from the Dean or FAUW,
+        a School vote, or past practice cannot vary 13.5.6(c), which
+        prevails over School procedures (MoA~13.5.1(c)); the School's own
+        guidelines require election ``in accordance with \ldots\ the MoA
+        (article 13)'' (\appref{guidelines}).
+  \item \textbf{Compliance was practical.} The issue was raised on
+        September~28, more than three months before files were due. The
+        School uses a five-member committee in other years
+        (\appref{oct26}), and it held an APR committee election within days
+        in December. A run-off among the
+        sitting members could have been completed well before files were
+        due. ``Too disruptive'' is not an exception in the MoA.
 \end{enumerate}
-
-\section{Claim 3 --- Authority to remove an elected member (MoA 13.5.6(c); SPHS Constitution \S3.1.6)}
-
-MoA~13.5.6(c) provides that the Members of the Department ``shall elect'' the
-advisory committee, and SPHS Constitution \S3.1.6 provides that its members
-``are elected annually by the School's voting faculty for two year terms''
-(Appendix~D). Dr.\ Wallace is not aware of any provision in either instrument
-that gives the Director authority to remove an elected member.
-
-Policy~69 does not appear to supply that authority. It contains no provision
-for removal from an elected position.
-
-\section{Claim 4 --- Protection of participants in the grievance process (MoA 9.1.2)}
-
-MoA~9.1.2 provides:
-
-\begin{quote}
-There shall be no discrimination, harassment, coercion, or reprisals of any kind
-practised against any person involved in the grievance process.
-\end{quote}
-
-The removal was made by reference to Dr.\ Wallace's grievance, after
-consultation with the Dean, who is named in that grievance. Taken together with
-the matters raised in Claims~1 to~3 --- that no conflict of interest was
-identified, that the treatment was unreasonable, that the procedure in
-Policy~69 was not followed, and that there is no apparent authority to remove
-an elected member --- the removal could be construed as a reprisal within the
-meaning of MoA~9.1.2. 
 
 \section{Remedy Sought}
 
-The remedies sought below repair the harm caused by the decision. They restore
-Dr.\ Wallace to the position to which the School's faculty elected him, correct
-the record, and ensure that the decision has no continuing effect. Dr.\ Wallace
-does not seek damages.
-
 \begin{enumerate}[label=\arabic*.,leftmargin=1.5em]
-  \item \textbf{Declaration.} A declaration that the removal was not consistent
-        with Policy~69 or MoA~9.2.3, that it was without authority under
-        MoA~13.5.6(c) and SPHS Constitution \S3.1.6, and that it was contrary
-        to MoA~9.1.2.
-  \item \textbf{Acknowledgement.} A written acknowledgement by the University
-        that the removal should not have occurred.
-  \item \textbf{Rescission and reinstatement.} Rescission of the removal and
-        immediate reinstatement to the Committee for the remainder of the
-        elected term. Pending resolution of this grievance, Dr.\ Wallace
-        requests interim reinstatement, without prejudice, so that he may take
-        part in the reviews scheduled for January 2027.
-  \item \textbf{Service evaluation.} A written assurance that the removal will
-        have no effect on the evaluation of Dr.\ Wallace's service.
-  \item \textbf{Notice.} Written notice to the members of the Committee, and to
-        all persons consulted about the removal, that the removal has been
-        rescinded, together with a list of the persons consulted.
-  \item \textbf{Non-repetition.} A written undertaking that Dr.\ Wallace will
-        not be removed from, or excluded from, any School or Faculty service
-        role because of his participation in any grievance process. This
-        includes confirmation that Dr.\ Wallace may stand for election to the
-        Committee in any future term, without regard to any grievance process.
+  \item \textbf{Declaration.} A declaration that the University violated
+        MoA~13.5.6(c) by conducting the 2025--2026 performance evaluations
+        in SPHS with the advice of a committee of more than five Members.
+  \item \textbf{Quash and remit.} That the 2025--2026 evaluations made with
+        that committee's advice, including Dr.~Wallace's, be quashed and
+        redone with the advice of a committee of no more than five Members
+        elected under MoA~13.5.6(c), with any change to selective increases
+        applied retroactively.
+  % Optional, for discussion with counsel:
+  %\item \textbf{Interim compliance.} That, pending resolution, the
+  %      committee be reduced to no more than five elected Members before
+  %      ratings are finalized, to limit the scope of any remittal.
   \item \textbf{Further relief.} Such further relief as is just.
 \end{enumerate}
 
@@ -179,58 +172,42 @@ Faculty of Health, University of Waterloo
 
 % -------------------------------------------------------------
 % Appendices — PDFs live in the appendices/ folder in Overleaf.
-% Rename the file paths below if your file names differ.
+% Letters follow the order of the \AppendixPDF calls below.
+% Items not yet exported print as placeholder pages.
 % -------------------------------------------------------------
 
 \clearpage
 \section{Appendices}
 
 \begin{description}[leftmargin=2em,style=nextline]
-  \item[Appendix A] Email thread, October~2--13, 2026: the Interim Director's
-        decision (October~2), Dr.\ Wallace's request for authority and reasons
-        (October~2), and the Interim Director's reply (October~13).
-  \item[Appendix B] Email thread, September~30, 2026, ``APR committee -- COI.''
-  \item[Appendix C] SPHS Committee and Service Assignments, September~1, 2026
-        to August~30, 2027 (excerpt).
-  \item[Appendix D] SPHS Constitution and By-Laws, approved by SPHS Council
-        June~24, 2026 (excerpt: \S\S3.1.6, 3.1.10, 3.4, and 3.4.1).
+  \item[\appref{may7}] Email from the then-Director, May~7, 2026, ``RE:
+        Notes from our meeting today'' (excerpt).
+  \item[\appref{sept28}] Email thread, September~28 -- October~19, 2026,
+        ``Proposed Revisions to SPHS Constitution \S3.1.6 and APR Advisory
+        Committee.''
+  \item[\appref{oct26}] School notice, October~26, 2026, ``two votes on APR
+        Committee now live.''
+  \item[\appref{nov13}] Vote results, November~13, 2026, ``results of
+        Strategic Plan rewording, APR (2) motion and STPPC acclimation
+        votes'' (corrected version).
+  \item[\appref{constitution}] SPHS Constitution and By-Laws, revised by
+        SPHS Council vote November~9, 2026 (excerpt: \S3.1.6).
+  \item[\appref{dec2}] Email thread, November~13 -- December~2, 2026, ``MoA
+        13.5.6(c) compliance: SPHS APR committee, 2025-2026 review cycle.''
+  \item[\appref{dec16}] Emails from the Interim Director, November~19 --
+        December~16, 2026: APR instructions, the January~4 deadline, and
+        the committee's meeting of December~16.
+  \item[\appref{guidelines}] SPHS Guidelines for the Review of Faculty
+        Member Performance, October~4, 2024 update (excerpt).
 \end{description}
 
-% --- Appendix A ---
-\includepdf[pages=1,scale=0.85,offset=0 -0.45in,pagecommand={\thispagestyle{empty}\noindent\textbf{Appendix A --- Email thread, October 2--13, 2026}}]{appendices/Oct2.pdf}
-\includepdf[pages=2-,scale=0.88,pagecommand={\thispagestyle{empty}}]{appendices/Oct2.pdf}
-
-% --- Appendix B ---
-\includepdf[pages=1,scale=0.85,offset=0 -0.45in,pagecommand={\thispagestyle{empty}\noindent\textbf{Appendix B --- Email thread, September 30, 2026}}]{appendices/Sept30.pdf}
-\includepdf[pages=2-,scale=0.88,pagecommand={\thispagestyle{empty}}]{appendices/Sept30.pdf}
-
-% --- Appendix C (transcribed from the School's spreadsheet, columns A, B, D) ---
-\clearpage
-\thispagestyle{empty}
-\noindent\textbf{Appendix C --- SPHS Committee and Service Assignments, 2026--27 (excerpt)}
-
-\vspace{1em}
-\noindent Source: \emph{Service Assignments by Committee 2026--2027 FINAL},
-sheet ``By Committee.'' Title row: ``Committee and Service Assignments for
-September 1, 2026 to August 30, 2027.''
-
-\vspace{1em}
-\noindent
-\begin{tabular}{@{}p{0.22\linewidth}p{0.3\linewidth}p{0.42\linewidth}@{}}
-\toprule
-\textbf{Committee} & \textbf{Notes} & \textbf{2026--2027 Appointed/Elected} \\
-\midrule
-APR Committee/Advisory Committee on Faculty Performance &
-Elected; Director, 5 for year of only pre-tenure and DT submission; 10 for year
-everyone submits APR &
-Majowicz, Chaurasia (2028), Chen (2028), Ferro (2028), Laird (2027), McAiney
-(2027), Mielke (2028), Neiterman (2027), Neufeld (2027), Oga-Omenka (2028),
-Wallace (2027) \\
-\bottomrule
-\end{tabular}
-
-% --- Appendix D (constitution pages 5–7: §§3.1.6, 3.1.10, 3.4, 3.4.1) ---
-\includepdf[pages=5,scale=0.85,offset=0 -0.45in,pagecommand={\thispagestyle{empty}\noindent\textbf{Appendix D --- SPHS Constitution and By-Laws (excerpt)}}]{appendices/SPHS Constitution 2026.pdf}
-\includepdf[pages=6-7,scale=0.88,pagecommand={\thispagestyle{empty}}]{appendices/SPHS Constitution 2026.pdf}
+\AppendixPDF{may7}{Email from the then-Director, May 7, 2026 (excerpt)}{appendices/May7.pdf}
+\AppendixPDF{sept28}{Email thread, September 28 -- October 19, 2026}{appendices/Sept28.pdf}
+\AppendixPDF{oct26}{School notice, October 26, 2026}{appendices/Oct26.pdf}
+\AppendixPDF{nov13}{Vote results, November 13, 2026}{appendices/Nov13.pdf}
+\AppendixPDF[5]{constitution}{SPHS Constitution and By-Laws, November 9, 2026 (excerpt)}{appendices/SPHS Constitution Nov 2026.pdf}
+\AppendixPDF{dec2}{Email thread, November 13 -- December 2, 2026}{appendices/Dec2.pdf}
+\AppendixPDF{dec16}{Emails from the Interim Director, November 19 -- December 16, 2026}{appendices/Dec16.pdf}
+\AppendixPDF[2-3]{guidelines}{SPHS APR Guidelines, October 4, 2024 update (excerpt)}{appendices/SPHS APR Guidelines 2025.pdf}
 
 \end{document}

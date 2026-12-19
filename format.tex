@@ -1,0 +1,241 @@
+% =============================================================
+% format.tex — preamble for Wallace grievance (article-class)
+%
+% Adapted from the user's letter-class letterhead template:
+% the eso-pic overlay machinery is preserved; the \opening /
+% \closing triggers are replaced with explicit page-1 and
+% last-page hooks compatible with article class.
+% =============================================================
+
+% --- Page layout ---
+\usepackage[letterpaper,margin=1in,top=1.4in]{geometry}
+% Note: top margin is slightly larger than 1in to give the page-1
+% letterhead band breathing room. If the SPHS letterhead band is
+% taller than expected, increase to top=1.6in.
+
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+% --- Encoding & font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% Prefer newtxtext (Times-derived, cleaner shapes) when available;
+% fall back to mathptmx (standard PostScript Times) otherwise.
+% Both are available on Overleaf; mathptmx is universal.
+\IfFileExists{newtxtext.sty}{%
+  \usepackage{newtxtext}%
+}{%
+  \usepackage{mathptmx}%
+}
+\usepackage{microtype}        % Clean justification
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Graphics & overlay machinery ---
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{etoolbox}
+\usepackage{lastpage}         % For reliable last-page detection
+
+% --- Letterhead PDF paths (overridable in main.tex) ---
+\providecommand{\FirstPagePDF}{extras/SPHS_letterhead_page_1.pdf}
+\providecommand{\LastPagePDF}{extras/SPHS_letterhead_page_2.pdf}
+
+% --- Layer toggle: FG (proofing, on top) or BG (production, behind) ---
+\providecommand{\LetterheadLayer}{FG}
+
+% --- Helper: place a full-page image at the lower-left corner ---
+\newcommand{\PlaceFullPage}[1]{%
+  \AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}%
+}
+
+% --- First-page and last-page overlay hooks ---
+%
+% Implementation note: we hook the first-page overlay through
+% AtBeginDocument and a page counter check, rather than via an
+% explicit \TriggerFirstPage call. The explicit-call approach
+% caused a blank page 1 because the \leavevmode inside the trigger
+% started an empty paragraph that shipped before \maketitle.
+%
+% The last-page overlay uses \AtEndDocument so it attaches to
+% whatever the actually-final shipped page is.
+
+% Honour FG/BG layer toggle
+\newcommand{\WallaceOverlayFirst}{%
+  \edef\tmplayer{\LetterheadLayer}%
+  \ifx\tmplayer FG
+    \AddToShipoutPictureFG*{\PlaceFullPage{\FirstPagePDF}}%
+  \else
+    \AddToShipoutPictureBG*{\PlaceFullPage{\FirstPagePDF}}%
+  \fi
+}
+\newcommand{\WallaceOverlayLast}{%
+  \edef\tmplayer{\LetterheadLayer}%
+  \ifx\tmplayer FG
+    \AddToShipoutPictureFG*{\PlaceFullPage{\LastPagePDF}}%
+  \else
+    \AddToShipoutPictureBG*{\PlaceFullPage{\LastPagePDF}}%
+  \fi
+}
+
+% Queue the first-page overlay at document start (only fires on page 1)
+\AtBeginDocument{%
+  \IfFileExists{\FirstPagePDF}{\WallaceOverlayFirst}{}%
+}
+
+% NOTE: the last-page overlay (the crest) is no longer triggered via
+% \AtEndDocument, because appendices included via \includepdf{} would
+% then receive the crest on their final page rather than the body.
+% Instead, the crest is triggered explicitly from 7-signatures.tex,
+% so it lands on the page that ends the grievance body proper.
+
+% Compatibility shims: the old explicit triggers in main.tex are now
+% no-ops. This means main.tex doesn't need to change.
+\newcommand{\TriggerFirstPage}{}
+\newcommand{\TriggerLastPage}{%
+  \IfFileExists{\LastPagePDF}{\WallaceOverlayLast}{}%
+}
+
+% --- Page numbering ---
+% Suppress on page 1 (letterhead does the framing); plain numbers thereafter.
+\pagestyle{plain}
+
+% --- Title block: plain custom layout, no `titling` package ---
+% A left-aligned title block sized to clear the page-1 letterhead band.
+% Avoids the `titling` package because some of its title-storage commands
+% can leak metadata into body content under certain compiler settings.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup
+  \begin{flushleft}%
+    {\large\bfseries \@title \par}%
+    \vspace{0.6em}%
+    {\normalsize \@author \par}%
+    \vspace{0.4em}%
+    {\normalsize \@date \par}%
+  \end{flushleft}%
+  %\vspace{0.8em}%
+  %\noindent\rule{\linewidth}{0.4pt}%
+  %\vspace{1em}%
+  \endgroup
+}
+\makeatother
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}      {0pt}{18pt}{6pt}
+\titlespacing*{\subsection}   {0pt}{14pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+% Suppress section numbering — administrative document, not technical paper
+\setcounter{secnumdepth}{0}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+
+% --- Page-break control ---
+\usepackage{needspace}
+
+% --- PDF inclusion (for appendices) ---
+\usepackage{pdfpages}
+
+% --- Block quote environment for verbatim MoA / Policy text ---
+% Indented, italic, slightly tighter spacing.
+\usepackage{quoting}
+\quotingsetup{
+  leftmargin=1.5em,
+  rightmargin=1.5em,
+  vskip=4pt,
+  font=itshape,
+  noorphans
+}
+\newenvironment{moaquote}{\begin{quoting}}{\end{quoting}}
+
+% --- Semantic commands ---
+
+% \appref{key} — reference an appendix by either:
+%   - a semantic key (e.g., \appref{director-email}), preferred for new refs
+%   - a literal letter (e.g., \appref{N}), still supported for legacy refs
+%
+% Both resolve to "Appendix X" where X is the letter currently assigned by
+% \GrievanceAppendix at typeset time. The dual-label scheme in
+% \GrievanceAppendix below makes both forms work without conversion.
+%
+% Forward-reference note: because letters are resolved through \ref, the
+% first compile pass will show "Appendix ??" for refs that point at appendices
+% defined later in the document. A second pass resolves them. latexmk handles
+% this automatically; a single pdflatex invocation will not.
+\newcommand{\appref}[1]{\hyperref[appendix:#1]{Appendix~\ref{appendix:#1}}}
+
+% --- Appendix title page ---
+%
+% Usage: \GrievanceAppendix{KEY}{TITLE}
+%
+% KEY can be either:
+%   - a semantic identifier (e.g., "director-email", "salary-analysis"), or
+%   - a literal letter (e.g., "N") for backward compatibility with body
+%     references already written as \appref{N}.
+%
+% The letter shown on the title page (A, B, C, ...) is assigned automatically
+% by the order of \GrievanceAppendix calls — NOT by the KEY argument. To
+% reorder appendices, reorder the \GrievanceAppendix calls; the letters and
+% all body references update automatically on the next compile.
+%
+% Two labels are written for each appendix:
+%   - \label{appendix:KEY}    — the explicit key passed in
+%   - \label{appendix:LETTER} — the auto-assigned letter (e.g., appendix:C)
+% This dual labelling means existing \appref{N}-style references continue to
+% resolve to whatever letter Appendix N currently has, without conversion.
+% New references can use semantic keys; the body migrates incrementally.
+%
+% No letterhead overlay on appendix pages — the body's letterhead framing
+% ends with the signature page.
+\newcounter{grievanceappendix}
+\renewcommand{\thegrievanceappendix}{\Alph{grievanceappendix}}
+
+\newcommand{\GrievanceAppendix}[2]{%
+  \clearpage
+  \refstepcounter{grievanceappendix}%
+  \phantomsection
+  \label{appendix:#1}%                    % primary key (semantic or letter)
+  \label{appendix:\thegrievanceappendix}% % auto-letter alias for legacy refs
+  \thispagestyle{empty}%
+  \vspace*{2.5in}%
+  \begin{center}
+    {\Huge\bfseries Appendix \thegrievanceappendix}\\[1.2em]
+    {\Large #2}
+  \end{center}
+  \clearpage
+}
+
+% Verbatim MoA / Policy text inline (italics, in quotation marks)
+% Usage: \mq{the operative quoted text} renders as: \textit{``the operative quoted text''}
+\newcommand{\mq}[1]{\textit{``#1''}}
+
+% Bold semantic emphasis (e.g., for "shall" / "will" obligations)
+% Defined as a command so we can globally adjust rendering if needed.
+\newcommand{\semphasis}[1]{\textbf{#1}}
+
+% MoA article reference, e.g., \moa{13.5.10(a)} — kept lightweight for now;
+% can be extended to a glossary or hyperlinked reference later.
+\newcommand{\moa}[1]{MoA~#1}
+
+% Policy reference, e.g., \policy{77}
+\newcommand{\poli}[1]{Policy~#1}
